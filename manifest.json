@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Color extraction",
+  "version": "1.0",
+  "description": "إضافة لاستخراج الألوان من الصور بالنقر الأيمن.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["color-thief.umd.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "SnapScraper"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
