@@ -80,6 +80,7 @@ body .dde {
 body .dde444a45f5 {
     position: fixed;
     cursor: pointer;
+    direction: ltr;
     user-select: none;
     bottom: 0;
     right: 0;
@@ -98,6 +99,9 @@ body .dde444a45f5 label {
     cursor: pointer;
     padding: 10px;
     padding-right: 14px;
+}
+body .dde444a45f5:active {
+  box-shadow: 0px 1px 3px #444f5d73;
 }
 body .dde a {
     font-size: 13px;
@@ -120,6 +124,7 @@ body .dde444a45f5 input[type="checkbox"] {
     overflow: hidden;
     width: 18px;
     height: 18px;
+    background-color: #fff;
     border: 2px solid #cccccc79;
     border-radius: 3px;
     outline: none;
