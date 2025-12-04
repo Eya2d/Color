@@ -1,4 +1,4 @@
-// content.js - SnapScraper Color Picker (النسخة النهائية بتصميمك الأصلي - مع إضافة الـ <style> بشكل صحيح)
+// content.js - SnapScraper Color Picker (النسخة المحسنة)
 
 const htmlContent = `
 <div id="container" class="container234">
@@ -8,15 +8,20 @@ const htmlContent = `
     <img id="sourceImage" crossorigin="anonymous" alt="صورة" />
     <div class="dde">
         الألوان المقترحة
-        <button class="zssx Wave-cloud" title="Another color"><input type="color" id="colorPicker">
-            <svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M256 112v288M400 256H112"/></svg>
-        </button>
+        <div class="flex44455" style="width: max-content;">
+          <button class="zssx Wave-cloud" title="EyeDropper" id="eyeDropperBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M256 112v288M400 256H112"/></svg>
+          </button>
+          <button class="zssx Wave-cloud" title="Download image" id="downloadImage">
+              <svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path d="M336 176h40a40 40 0 0140 40v208a40 40 0 01-40 40H136a40 40 0 01-40-40V216a40 40 0 0140-40h40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M176 272l80 80 80-80M256 48v288"/></svg>
+          </button>
+        </div>
     </div>
     <div id="colorCodes"><ss class="ss">Loading...</ss></div>
 </div>
 
 <div class="dde444a45f5">
-        <label><input type="checkbox" id="enableRightClick"> تفعيل بالنقر الأيمن</label>
+        <label><input type="checkbox" id="enableRightClick"> تفعيل </label>
 </div>
 `;
 
@@ -48,7 +53,9 @@ body .container234 {
     flex-direction: column;
     align-items: center;
     z-index: 100000;
+    box-sizing: initial;
     backdrop-filter: blur(20px);
+    transition: border-radius 0.2s ease !important;
 }
 @keyframes container234 {
   from {
@@ -57,6 +64,10 @@ body .container234 {
   to {
     
   }
+}
+body .flex44455 {
+  display: flex;
+  align-items: center;
 }
 body .container234 hr {
     height: 1px;
@@ -97,7 +108,7 @@ body .dde444a45f5 {
 }
 body .dde444a45f5 label {
     cursor: pointer;
-    padding: 10px;
+    padding: 6px 10px;
     padding-right: 14px;
 }
 body .dde444a45f5:active {
@@ -106,16 +117,6 @@ body .dde444a45f5:active {
 body .dde a {
     font-size: 13px;
     opacity: .7;
-}
-body .dde #colorPicker {
-    position: absolute;
-    cursor: pointer;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    opacity: 0;
 }
  /* Hide the default checkbox */
 body .dde444a45f5 input[type="checkbox"] {
@@ -135,11 +136,13 @@ body .dde444a45f5 input[type="checkbox"] {
     justify-content: center;
     transition: all 0.2s ease;
     vertical-align: middle;
+    margin-right: 3px;
 }
 
 /* Checkbox checked state */
 body .dde444a45f5 input[type="checkbox"]:checked {
   background-color: #fff;
+  box-shadow: 0px 1px 3px #627a936b;
   border-color: #0000;
 }
 body .dde444a45f5 input[type="checkbox"]:checked:active {
@@ -162,6 +165,7 @@ body .dde444a45f5 input[type="checkbox"]::after {
     height: 8px;
     opacity: 0;
     border: solid #1f93ff;
+    box-sizing: initial;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
@@ -272,6 +276,7 @@ body #colorCodes {
     justify-content: left;
     padding-bottom: 8px;
     margin: 0px 8.4px;
+    width: -webkit-fill-available;
     min-height: 26px;
 }
 body #colorCodes .ss {
@@ -306,8 +311,7 @@ body .color-box {
     align-items: center;
     height: 26px;
     color: #000;
-    transition: transform 0.2s 
-ease-in-out;
+    transition: transform 0.2s ease-in-out;
 }
 body .color-box::before {
     position: absolute;
@@ -359,16 +363,6 @@ body xxv {
     top: 0;
     margin: 8px;
 }
-body .dde #colorPicker {
-        position: absolute;
-        cursor: pointer;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 4;
-        opacity: 0;
-    }
 body .zssx {
     cursor: pointer;
     transition: ease 0.4s;
@@ -473,7 +467,8 @@ const container = document.getElementById("container");
 const img = document.getElementById("sourceImage");
 const colorCodesDiv = document.getElementById("colorCodes");
 const enableRightClickCheckbox = document.getElementById("enableRightClick");
-const colorPicker = document.getElementById("colorPicker");
+const eyeDropperBtn = document.getElementById("eyeDropperBtn");
+const downloadImageBtn = document.getElementById("downloadImage");
 
 let dragging = false;
 let offsetX = 0, offsetY = 0;
@@ -586,6 +581,59 @@ function addColor(hex, userSelected = false) {
   updateSeparator();
 }
 
+// دالة لتحديث الزوايا بناءً على موقع المؤشر
+function updateContainerCorners(cursorX, cursorY) {
+  const rect = container.getBoundingClientRect();
+  const containerX = rect.left;
+  const containerY = rect.top;
+  const containerWidth = rect.width;
+  const containerHeight = rect.height;
+  
+  // تحديد أقرب زاوية للمؤشر
+  const corners = [
+    { corner: 'top-left', x: containerX, y: containerY },
+    { corner: 'top-right', x: containerX + containerWidth, y: containerY },
+    { corner: 'bottom-left', x: containerX, y: containerY + containerHeight },
+    { corner: 'bottom-right', x: containerX + containerWidth, y: containerY + containerHeight }
+  ];
+  
+  // حساب المسافة لكل زاوية من المؤشر
+  let nearestCorner = corners[0];
+  let minDistance = Infinity;
+  
+  for (const corner of corners) {
+    const distance = Math.sqrt(
+      Math.pow(cursorX - corner.x, 2) + 
+      Math.pow(cursorY - corner.y, 2)
+    );
+    
+    if (distance < minDistance) {
+      minDistance = distance;
+      nearestCorner = corner;
+    }
+  }
+  
+  // تطبيق border-radius: 5px على الزاوية الأقرب
+  let borderRadius = '';
+  
+  switch (nearestCorner.corner) {
+    case 'top-left':
+      borderRadius = '5px 16px 16px 16px';
+      break;
+    case 'top-right':
+      borderRadius = '16px 5px 16px 16px';
+      break;
+    case 'bottom-left':
+      borderRadius = '16px 16px 16px 5px';
+      break;
+    case 'bottom-right':
+      borderRadius = '16px 16px 5px 16px';
+      break;
+  }
+  
+  container.style.borderRadius = borderRadius;
+}
+
 // ===================== النقر الأيمن على الصور =====================
 document.addEventListener("contextmenu", async e => {
   if (!enableRightClickCheckbox.checked) return;
@@ -606,6 +654,9 @@ document.addEventListener("contextmenu", async e => {
     top = Math.max(10, Math.min(top, innerHeight - rect.height - 10));
     container.style.left = left + "px";
     container.style.top = top + "px";
+    
+    // تحديث الزوايا بناءً على موقع المؤشر فقط عند النقر الأيمن
+    updateContainerCorners(e.clientX, e.clientY);
 
     colorCodesDiv.innerHTML = '<ss class="ss">Loading...</ss>';
 
@@ -636,19 +687,125 @@ enableRightClickCheckbox.addEventListener("change", () => {
   localStorage.setItem("enableRightClick", enableRightClickCheckbox.checked);
 });
 
-// EyeDropper API
+// EyeDropper API مباشرة على الزر - تعديل لإظهار دائرة الامتصاص فقط
 if ("EyeDropper" in window) {
   const eyeDropper = new EyeDropper();
-  colorPicker.addEventListener("click", async () => {
+  eyeDropperBtn.addEventListener("click", async (e) => {
+    e.stopPropagation();
     try {
+      // ستظهر فقط دائرة الامتصاص بدون مربع الألوان
       const { sRGBHex } = await eyeDropper.open();
       addColor(sRGBHex, true);
-      colorPicker.value = sRGBHex;
-    } catch {}
+    } catch (error) {
+      // تجاهل إلغاء المستخدم
+      if (error.name !== 'AbortError') {
+        console.error('EyeDropper error:', error);
+      }
+    }
   });
+} else {
+  // إذا لم يكن EyeDropper مدعومًا، إخفاء الزر
+  eyeDropperBtn.style.display = 'none';
 }
 
-// سحب النافذة
+// ===================== وظيفة تنزيل الصورة =====================
+// دالة لتنزيل الصورة مع التعامل مع مشاكل CORS
+function downloadImage(url, filename) {
+  // إنشاء صورة جديدة لتحميل الصورة
+  const img = new Image();
+  
+  // تعيين crossOrigin للسماح بتحميل الصور من نطاقات مختلفة
+  img.crossOrigin = 'Anonymous';
+  
+  img.onload = function() {
+    // إنشاء canvas
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // تعيين أبعاد الـ canvas بناءً على أبعاد الصورة
+    canvas.width = img.width;
+    canvas.height = img.height;
+    
+    // رسم الصورة على الـ canvas
+    ctx.drawImage(img, 0, 0);
+    
+    // تحويل الـ canvas إلى blob
+    canvas.toBlob(function(blob) {
+      // إنشاء رابط مؤقت للـ blob
+      const url = URL.createObjectURL(blob);
+      
+      // إنشاء رابط تنزيل
+      const a = document.createElement('a');
+      a.href = url;
+      
+      // استخدام اسم الملف المحدد أو إنشاء اسم افتراضي
+      a.download = filename || 'image.png';
+      
+      // إضافة الرابط إلى الصفحة والنقر عليه لبدء التنزيل
+      document.body.appendChild(a);
+      a.click();
+      
+      // إزالة الرابط من الصفحة
+      document.body.removeChild(a);
+      
+      // تحرير الـ URL
+      URL.revokeObjectURL(url);
+    }, 'image/png');
+  };
+  
+  // التعامل مع خطأ تحميل الصورة
+  img.onerror = function() {
+    // محاولة تنزيل الصورة مباشرة إذا فشلت طريقة الـ canvas
+    try {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'image.png';
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('فشل تنزيل الصورة:', error);
+      alert('فشل تنزيل الصورة. قد تكون الصورة محمية بواسطة سياسة CORS.');
+    }
+  };
+  
+  // بدء تحميل الصورة
+  img.src = url;
+}
+
+// إضافة مستمع حدث لزر تنزيل الصورة
+downloadImageBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  
+  // التحقق من وجود مصدر للصورة
+  if (img && img.src) {
+    // استخراج اسم الملف من رابط الصورة إذا أمكن
+    let filename = '';
+    try {
+      const url = new URL(img.src);
+      const pathname = url.pathname;
+      const index = pathname.lastIndexOf('/');
+      filename = index !== -1 ? pathname.substring(index + 1) : 'image.png';
+      
+      // التأكد من أن اسم الملف له امتداد صحيح
+      if (!filename.includes('.')) {
+        filename += '.png';
+      }
+    } catch (error) {
+      filename = 'image.png';
+    }
+    
+    // استدعاء دالة التنزيل
+    downloadImage(img.src, filename);
+  } else {
+    alert('لا توجد صورة متاحة للتنزيل');
+  }
+});
+
+// ===================== منع تحريك الـ container خارج الـ body =====================
+
+// سحب النافذة مع تحديد الحدود
 container.addEventListener("mousedown", e => {
   if (e.clientY - container.getBoundingClientRect().top < 40) {
     dragging = true;
@@ -657,10 +814,84 @@ container.addEventListener("mousedown", e => {
     e.preventDefault();
   }
 });
+
 document.addEventListener("mousemove", e => {
-  if (dragging) {
-    container.style.left = (e.clientX - offsetX) + "px";
-    container.style.top = (e.clientY - offsetY) + "px";
+  if (!dragging) return;
+  
+  // حساب الحدود المسموح بها
+  const containerRect = container.getBoundingClientRect();
+  const bodyRect = document.body.getBoundingClientRect();
+  
+  let newLeft = e.clientX - offsetX;
+  let newTop = e.clientY - offsetY;
+  
+  // منع الخروج من الحدود اليسرى
+  if (newLeft < 0) {
+    newLeft = 0;
+  }
+  
+  // منع الخروج من الحدود العليا
+  if (newTop < 0) {
+    newTop = 0;
+  }
+  
+  // منع الخروج من الحدود اليمنى
+  if (newLeft + containerRect.width > bodyRect.width) {
+    newLeft = bodyRect.width - containerRect.width;
+  }
+  
+  // منع الخروج من الحدود السفلى
+  if (newTop + containerRect.height > bodyRect.height) {
+    newTop = bodyRect.height - containerRect.height;
+  }
+  
+  container.style.left = newLeft + "px";
+  container.style.top = newTop + "px";
+});
+
+document.addEventListener("mouseup", () => {
+  dragging = false;
+  // إعادة الزوايا إلى الوضع الطبيعي بعد التحرك
+  container.style.borderRadius = '16px';
+});
+
+// ===================== التأكد من أن الـ container يبقى داخل الـ body عند التحميل =====================
+window.addEventListener('load', () => {
+  const containerRect = container.getBoundingClientRect();
+  const bodyRect = document.body.getBoundingClientRect();
+  
+  if (parseInt(container.style.left) < 0) {
+    container.style.left = '0px';
+  }
+  
+  if (parseInt(container.style.top) < 0) {
+    container.style.top = '0px';
+  }
+  
+  if (parseInt(container.style.left) + containerRect.width > bodyRect.width) {
+    container.style.left = (bodyRect.width - containerRect.width) + 'px';
+  }
+  
+  if (parseInt(container.style.top) + containerRect.height > bodyRect.height) {
+    container.style.top = (bodyRect.height - containerRect.height) + 'px';
   }
 });
-document.addEventListener("mouseup", () => dragging = false);
+
+// التأكد من البقاء داخل الحدود عند تغيير حجم النافذة
+window.addEventListener('resize', () => {
+  if (container.style.display === 'flex') {
+    const containerRect = container.getBoundingClientRect();
+    const bodyRect = document.body.getBoundingClientRect();
+    
+    let newLeft = parseInt(container.style.left);
+    let newTop = parseInt(container.style.top);
+    
+    if (newLeft + containerRect.width > bodyRect.width) {
+      container.style.left = (bodyRect.width - containerRect.width) + 'px';
+    }
+    
+    if (newTop + containerRect.height > bodyRect.height) {
+      container.style.top = (bodyRect.height - containerRect.height) + 'px';
+    }
+  }
+});
